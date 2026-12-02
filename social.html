@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังปัญญาประวัติศาสตร์และสังคมศึกษา | สื่อการเรียนรู้ออนไลน์</title>
+
+  <!-- Google Fonts: Prompt (หัวข้อ/ปุ่ม) และ Sarabun (เนื้อหาอ่านง่าย) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#F2EBD9',
+              300: '#E5D8BC',
+            },
+            navy: {
+              700: '#24426B',
+              800: '#1B365D',
+              900: '#12243E',
+            },
+            gold: {
+              400: '#DFB949',
+              500: '#C59B27',
+              600: '#A37D19',
+            },
+            brick: {
+              500: '#B84A39',
+              600: '#9A3B2C',
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            body: ['Sarabun', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* สไตล์พื้นฐานและการจัดวางฟอนต์ */
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #FAF6EE;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, button, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* แอนิเมชันลื่นไหลสำหรับการเปลี่ยนหน้าและเนื้อหา */
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInSlide 0.35s ease-out forwards;
+    }
+
+    /* สไตล์สำหรับบัตรคำ 3 มิติ (3D Flashcard) */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* ซ่อน Scrollbar ของแถบเลื่อนแนวนอนแต่ยังเลื่อนได้ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-400/30 selection:text-navy-900">
+
+  <!-- ==================== ส่วนหัวและแถบเลือกช่วงชั้น ==================== -->
+  <header class="bg-navy-900 text-cream-50 shadow-lg sticky top-0 z-40 border-b-4 border-gold-500">
+    <div class="max-w-6xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- โลโก้และชื่อเว็บไซต์ -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md text-navy-900 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-wide text-cream-50 leading-tight">
+                คลังปัญญาประวัติศาสตร์และสังคมศึกษา
+              </h1>
+              <p class="text-xs text-cream-200/80 font-body">พิพิธภัณฑ์การเรียนรู้เชิงโต้ตอบ • Interactive Museum</p>
+            </div>
+          </div>
+
+          <!-- ปุ่มรีเซ็ตสำหรับมือถือ -->
+          <button onclick="openResetModal()" title="รีเซ็ตความก้าวหน้า" class="md:hidden p-2 rounded-lg bg-navy-800 hover:bg-brick-600 text-cream-200 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- แถบสลับช่วงชั้น (Grade Level Switcher) -->
+        <div class="flex items-center gap-2 bg-navy-800 p-1.5 rounded-xl border border-navy-700">
+          <button id="btn-level-primary" onclick="switchLevel('primary')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5">
+            <span>🎒</span>
+            <span>ประถมศึกษา (ป.4-ป.6)</span>
+          </button>
+          <button id="btn-level-secondary" onclick="switchLevel('secondary')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5">
+            <span>🎓</span>
+            <span>มัธยมศึกษา (ม.1-ม.6)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- แถบความก้าวหน้า (Progress Bar) และคะแนนสะสม XP -->
+      <div class="mt-3 pt-3 border-t border-navy-700/70 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+          <span class="font-heading text-xs sm:text-sm text-gold-400 whitespace-nowrap" id="progress-label">ความก้าวหน้าประถม: 0%</span>
+          <div class="w-full max-w-xs h-2.5 bg-navy-800 rounded-full overflow-hidden border border-navy-700">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-gold-500 to-gold-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 bg-navy-800 px-3 py-1 rounded-full border border-gold-500/40">
+            <span class="text-gold-400">⭐</span>
+            <span class="font-heading font-semibold text-gold-400" id="xp-display">0 XP</span>
+          </div>
+          <button onclick="openResetModal()" class="hidden md:flex items-center gap-1.5 text-xs text-cream-200/80 hover:text-white bg-navy-800 hover:bg-brick-600 px-3 py-1.5 rounded-lg transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>รีเซ็ตความก้าวหน้า</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== แถบนำทาง 4 แท็บหลัก ==================== -->
+  <nav class="bg-cream-50 border-b border-cream-300 shadow-sm sticky top-[134px] md:top-[116px] z-30">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex overflow-x-auto no-scrollbar gap-2 py-2.5" role="tablist">
+        <button id="tab-lessons" onclick="switchTab('lessons')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          <span>📚</span>
+          <span>บทเรียน</span>
+        </button>
+        <button id="tab-timeline" onclick="switchTab('timeline')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          <span>⏳</span>
+          <span>เส้นเวลาประวัติศาสตร์</span>
+        </button>
+        <button id="tab-flashcards" onclick="switchTab('flashcards')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          <span>🃏</span>
+          <span>บัตรคำทบทวน 3 มิติ</span>
+        </button>
+        <button id="tab-quiz" onclick="switchTab('quiz')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          <span>📝</span>
+          <span>แบบทดสอบวัดความรู้</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== พื้นที่เนื้อหาหลัก ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- แท็บ 1: บทเรียน (Lessons) -->
+    <section id="section-lessons" class="animate-fade-in">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span id="lessons-level-badge" class="inline-block px-3 py-1 rounded-full text-xs font-heading font-semibold bg-gold-500/15 text-gold-600 border border-gold-500/30 mb-2">
+            ระดับประถมศึกษา (ป.4 - ป.6)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">ห้องสมุดบทเรียน</h2>
+          <p class="text-slate-600 mt-1">เลือกศึกษาบทเรียนตามหมวดหมู่และบันทึกความก้าวหน้าเพื่อรับคะแนน XP</p>
+        </div>
+
+        <!-- ช่องค้นหา -->
+        <div class="relative w-full md:w-72">
+          <input type="text" id="lesson-search" oninput="renderLessons()" placeholder="ค้นหาชื่อบทเรียนหรือคำสำคัญ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 bg-white focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- ตัวกรองหมวดหมู่ -->
+      <div class="flex flex-wrap gap-2 mb-6" id="category-filters">
+        <!-- สร้างปุ่มกรองด้วย JS -->
+      </div>
+
+      <!-- ตารางการ์ดบทเรียน -->
+      <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- การ์ดบทเรียนจะถูกสร้างด้วย JS -->
+      </div>
+    </section>
+
+    <!-- แท็บ 2: เส้นเวลาประวัติศาสตร์ (Interactive Timeline) -->
+    <section id="section-timeline" class="hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span id="timeline-level-badge" class="inline-block px-3 py-1 rounded-full text-xs font-heading font-semibold bg-brick-500/15 text-brick-600 border border-brick-500/30 mb-2">
+            เส้นเวลาประวัติศาสตร์
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900" id="timeline-title">เส้นเวลาอาณาจักรไทย</h2>
+          <p class="text-slate-600 mt-1">คลิกเลือกแต่ละยุคสมัยเพื่อสำรวจเหตุการณ์สำคัญและบุคคลเด่นในประวัติศาสตร์</p>
+        </div>
+
+        <!-- ปุ่มสลับ พ.ศ. / ค.ศ. -->
+        <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-cream-300 shadow-sm self-start sm:self-auto">
+          <span class="text-xs font-heading text-slate-500 pl-2">ศักราช:</span>
+          <button id="btn-era-be" onclick="toggleEraMode('BE')" class="px-3 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all">พ.ศ.</button>
+          <button id="btn-era-ad" onclick="toggleEraMode('AD')" class="px-3 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all">ค.ศ.</button>
+        </div>
+      </div>
+
+      <!-- แถบเลือกยุคสมัยแนวนอน -->
+      <div class="relative mb-8">
+        <div class="hidden sm:block absolute top-1/2 left-0 right-0 h-1 bg-cream-300 -translate-y-1/2 rounded-full z-0"></div>
+        <div id="timeline-nodes" class="relative z-10 flex flex-wrap sm:flex-nowrap justify-between gap-3">
+          <!-- ปุ่มยุคสมัยสร้างด้วย JS -->
+        </div>
+      </div>
+
+      <!-- กล่องแสดงรายละเอียดเหตุการณ์ที่เลือก -->
+      <div id="timeline-detail-card" class="bg-white rounded-2xl border border-cream-300 shadow-md overflow-hidden">
+        <!-- รายละเอียดสร้างด้วย JS -->
+      </div>
+    </section>
+
+    <!-- แท็บ 3: บัตรคำทบทวน 3 มิติ (Interactive 3D Flashcards) -->
+    <section id="section-flashcards" class="hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-heading font-semibold bg-navy-800/10 text-navy-800 border border-navy-800/20 mb-2">
+            ทบทวนความจำแบบ 3 มิติ
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">บัตรคำทบทวนความรู้</h2>
+          <p class="text-slate-600 mt-1">คลิกที่บัตรเพื่อพลิกดูคำอธิบายเฉลย และกด "จำได้แล้ว" เพื่อเก็บคะแนน (+5 XP/ใบ)</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="flashcard-counter" class="text-sm font-heading font-semibold text-navy-800 bg-white px-3.5 py-2 rounded-xl border border-cream-300 shadow-sm">
+            ใบที่ 1 / 8
+          </span>
+          <button onclick="shuffleFlashcards()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-heading transition-colors shadow-sm">
+            <span>🔀</span>
+            <span>สลับลำดับ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ตัวการ์ด 3 มิติ -->
+      <div class="max-w-2xl mx-auto">
+        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <!-- ด้านหน้า -->
+            <div class="flashcard-face bg-white border-2 border-cream-300 shadow-xl p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-category" class="px-3 py-1 rounded-full text-xs font-heading font-semibold bg-cream-200 text-navy-800">หมวดหมู่</span>
+                <span id="fc-mastered-badge" class="hidden px-3 py-1 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">✓ จำได้แล้ว</span>
+              </div>
+              <div class="text-center my-auto px-2">
+                <p class="text-xs uppercase tracking-wider text-gold-600 font-heading mb-2">คำถาม / คำศัพท์สำคัญ</p>
+                <h3 id="fc-front-text" class="text-2xl sm:text-3xl font-bold text-navy-900 leading-snug">...</h3>
+              </div>
+              <div class="text-center text-xs text-slate-400 font-heading flex items-center justify-center gap-1.5">
+                <span>👆 คลิกที่บัตรเพื่อพลิกดูเฉลย</span>
+              </div>
+            </div>
+
+            <!-- ด้านหลัง -->
+            <div class="flashcard-face flashcard-back bg-gradient-to-br from-navy-900 to-navy-800 text-cream-50 border-2 border-gold-500 shadow-xl p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-heading font-semibold bg-gold-500/20 text-gold-400 border border-gold-500/30">คำอธิบายเฉลย</span>
+                <span class="text-gold-400 text-lg">💡</span>
+              </div>
+              <div class="text-center my-auto px-2">
+                <p id="fc-back-text" class="text-lg sm:text-xl leading-relaxed text-cream-50 font-body">...</p>
+              </div>
+              <div class="text-center text-xs text-cream-200/70 font-heading">
+                <span>👆 คลิกอีกครั้งเพื่อพลิกกลับ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ปุ่มควบคุมบัตรคำ -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white hover:bg-cream-200 text-navy-900 border border-cream-300 font-heading font-medium shadow-sm transition-colors">
+            ← ก่อนหน้า
+          </button>
+
+          <button id="btn-mark-mastered" onclick="toggleMasteredFlashcard()" class="flex-1 sm:flex-none px-6 py-3 rounded-xl font-heading font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+            <span>✓</span>
+            <span>จำได้แล้ว</span>
+          </button>
+
+          <button onclick="nextFlashcard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white hover:bg-cream-200 text-navy-900 border border-cream-300 font-heading font-medium shadow-sm transition-colors">
+            ถัดไป →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- แท็บ 4: แบบทดสอบวัดความรู้ (Interactive Quiz) -->
+    <section id="section-quiz" class="hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-heading font-semibold bg-gold-500/15 text-gold-600 border border-gold-500/30 mb-2">
+            วัดผลและรับเหรียญตรา
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900" id="quiz-title">แบบทดสอบวัดความรู้</h2>
+          <p class="text-slate-600 mt-1">ตอบคำถามปรนัย 8 ข้อ พร้อมเฉลยละเอียดทันทีทุกข้อ</p>
+        </div>
+
+        <div class="bg-white px-4 py-2 rounded-xl border border-cream-300 shadow-sm flex items-center gap-2 self-start sm:self-auto">
+          <span class="text-gold-500">🏆</span>
+          <span class="text-sm font-heading text-slate-600">คะแนนสูงสุด:</span>
+          <span id="quiz-highscore-display" class="font-heading font-bold text-navy-900">0 / 8</span>
+        </div>
+      </div>
+
+      <!-- พื้นที่ทำแบบทดสอบ -->
+      <div id="quiz-container" class="max-w-3xl mx-auto bg-white rounded-2xl border border-cream-300 shadow-md p-6 sm:p-8">
+        <!-- สร้างด้วย JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ส่วนท้ายเว็บไซต์ ==================== -->
+  <footer class="bg-navy-900 text-cream-200/80 py-6 mt-12 border-t border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+      <p class="font-heading text-cream-50 font-medium">คลังปัญญาประวัติศาสตร์และสังคมศึกษา • สื่อการเรียนรู้ออนไลน์</p>
+      <p class="text-xs mt-1 text-cream-200/60">ออกแบบเพื่อส่งเสริมการเรียนรู้วิชาประวัติศาสตร์ หน้าที่พลเมือง เศรษฐศาสตร์ และภูมิศาสตร์ สำหรับนักเรียนไทย</p>
+    </div>
+  </footer>
+
+  <!-- ==================== หน้าต่างอ่านบทเรียน (Lesson Modal) ==================== -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/70 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-cream-50 w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl border border-cream-300 flex flex-col overflow-hidden animate-fade-in">
+      <!-- ส่วนหัว Modal -->
+      <div class="bg-navy-900 text-cream-50 px-6 py-4 flex items-start justify-between gap-4 border-b-4 border-gold-500">
+        <div>
+          <span id="modal-lesson-category" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-heading bg-gold-500/20 text-gold-400 border border-gold-500/30 mb-1.5">หมวดหมู่</span>
+          <h3 id="modal-lesson-title" class="text-xl sm:text-2xl font-bold leading-snug">ชื่อบทเรียน</h3>
+        </div>
+        <button onclick="closeLessonModal()" class="p-2 rounded-lg bg-navy-800 hover:bg-brick-600 text-cream-100 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- เนื้อหาบทเรียน (เลื่อนอ่านได้) -->
+      <div id="modal-lesson-body" class="p-6 overflow-y-auto space-y-6 text-slate-700 leading-relaxed">
+        <!-- แทรกเนื้อหาด้วย JS -->
+      </div>
+
+      <!-- ส่วนท้าย Modal ปุ่มบันทึกว่าเรียนจบแล้ว -->
+      <div class="bg-white px-6 py-4 border-t border-cream-300 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="closeLessonModal()" class="px-4 py-2.5 rounded-xl border border-cream-300 text-slate-600 hover:bg-cream-100 font-heading text-sm transition-colors">
+          ปิดหน้าต่าง
+        </button>
+        <button id="btn-complete-lesson" onclick="completeCurrentLesson()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-navy-800 to-navy-700 hover:from-navy-700 hover:to-navy-800 text-white font-heading font-semibold text-sm shadow-md transition-all flex items-center gap-2">
+          <span>✅</span>
+          <span>บันทึกว่าเรียนจบแล้ว (+20 XP)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== หน้าต่างยืนยันการรีเซ็ต (Custom Confirm Modal) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-cream-300 p-6 animate-fade-in">
+      <div class="w-12 h-12 rounded-full bg-brick-500/15 text-brick-600 flex items-center justify-center text-2xl mb-4">
+        ⚠️
+      </div>
+      <h3 class="text-xl font-bold text-navy-900 mb-2">ยืนยันการรีเซ็ตความก้าวหน้า?</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mb-6">
+        การดำเนินการนี้จะล้างคะแนนสะสม XP ประวัติบทเรียนที่เรียนจบ บัตรคำที่จำได้แล้ว และคะแนนสูงสุดของแบบทดสอบทั้งหมด เพื่อเริ่มต้นเรียนรู้ใหม่
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl border border-cream-300 text-slate-700 hover:bg-cream-100 font-heading text-sm transition-colors">
+          ยกเลิก
+        </button>
+        <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-brick-500 hover:bg-brick-600 text-white font-heading font-semibold text-sm shadow-sm transition-colors">
+          ยืนยันรีเซ็ตข้อมูล
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== กล่องแจ้งเตือนแบบ Toast ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== สคริปต์หลัก (JavaScript) ==================== -->
+  <script>
+    /* =========================================================================
+       1. โครงสร้างข้อมูลสื่อการเรียนรู้ (แยกเป็นสัดส่วน แก้ไข/เพิ่มเนื้อหาได้ง่าย)
+       ========================================================================= */
+
+    // ข้อมูลบทเรียน (ประถม 4 บทเรียน + มัธยม 4 บทเรียน)
+    const LESSONS_DATA = [
+      // ---------- ระดับประถมศึกษา (ป.4 - ป.6) ----------
+      {
+        id: 'p-lesson-1',
+        level: 'primary',
+        category: 'ประวัติศาสตร์',
+        title: 'ยุคสมัยประวัติศาสตร์ไทย',
+        subtitle: 'ทำความรู้จักอาณาจักรไทยทั้ง 4 ยุค: สุโขทัย อยุธยา ธนบุรี และรัตนโกสินทร์',
+        icon: '🏛️',
+        readTime: '5 นาที',
+        summaryPoints: [
+          'อาณาจักรสุโขทัย (พ.ศ. 1792–2006) เป็นยุคเริ่มต้นของการประดิษฐ์อักษรไทยโดยพ่อขุนรามคำแหงมหาราช',
+          'อาณาจักรอยุธยา (พ.ศ. 1893–2310) เป็นราชธานีที่ยาวนานถึง 417 ปี และเป็นศูนย์กลางการค้านานาชาติ',
+          'อาณาจักรธนบุรี (พ.ศ. 2310–2325) สมเด็จพระเจ้าตากสินมหาราชทรงกอบกู้เอกราชและรวมแผ่นดินไทย',
+          'กรุงรัตนโกสินทร์ (พ.ศ. 2325–ปัจจุบัน) สถาปนาโดยรัชกาลที่ 1 มีการพัฒนาประเทศให้ทันสมัยจนถึงปัจจุบัน'
+        ],
+        sections: [
+          {
+            heading: '1. สมัยสุโขทัย: รุ่งอรุณแห่งความสุข',
+            content: 'ก่อตั้งขึ้นโดยพ่อขุนศรีอินทราทิตย์ มีการปกครองแบบ "พ่อปกครองลูก" ประชาชนมีความใกล้ชิดกับพระมหากษัตริย์ ในสมัยพ่อขุนรามคำแหงมหาราชทรงประดิษฐ์ลายสือไทยเมื่อ พ.ศ. 1826 และมีการทำเครื่องสังคโลกส่งออก'
+          },
+          {
+            heading: '2. สมัยอยุธยา: ราชธานีแห่งสายน้ำและการค้า',
+            content: 'พระเจ้าอู่ทองทรงสถาปนากรุงศรีอยุธยาขึ้นในบริเวณที่มีแม่น้ำ 3 สายล้อมรอบ (เจ้าพระยา ป่าสัก ลพบุรี) ทำให้มีความอุดมสมบูรณ์และเหมาะแก่การค้าขายกับชาวต่างชาติ เช่น จีน อินเดีย โปรตุเกส และฮอลันดา'
+          },
+          {
+            heading: '3. สมัยธนบุรีและรัตนโกสินทร์: กอบกู้และสร้างชาติ',
+            content: 'หลังเสียกรุงศรีอยุธยาครั้งที่ 2 สมเด็จพระเจ้าตากสินมหาราชทรงกอบกู้เอกราชและตั้งกรุงธนบุรีเป็นราชธานี ต่อมาใน พ.ศ. 2325 พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (ร.1) ทรงย้ายราชธานีมาฝั่งตะวันออกของแม่น้ำเจ้าพระยา สถาปนากรุงรัตนโกสินทร์'
+          }
+        ],
+        funFact: 'คำว่า "สุโขทัย" มาจากภาษาบาลี-สันสกฤต แปลว่า "รุ่งอรุณแห่งความสุข" ส่วน "อยุธยา" แปลว่า "เมืองที่ไม่อาจเอาชนะได้"'
+      },
+      {
+        id: 'p-lesson-2',
+        level: 'primary',
+        category: 'หน้าที่พลเมือง',
+        title: 'ประเพณีและภูมิปัญญาไทย 4 ภาค',
+        subtitle: 'เรียนรู้ความงดงามของวัฒนธรรมท้องถิ่น เหนือ กลาง อีสาน และใต้',
+        icon: '🏮',
+        readTime: '4 นาที',
+        summaryPoints: [
+          'ภาคเหนือ: โดดเด่นเรื่องประเพณียี่เป็ง การบายศรีสู่ขวัญ และภูมิปัญญาการทำร่มบ่อสร้าง',
+          'ภาคกลาง: ประเพณีตักบาตรดอกไม้ การลงแขกเกี่ยวข้าว และงานจักสานจากไม้ไผ่',
+          'ภาคตะวันออกเฉียงเหนือ (อีสาน): ประเพณีบุญบั้งไฟ แห่เทียนพรรษา และการทอผ้าไหมมัดหมี่',
+          'ภาคใต้: ประเพณีชักพระ สารทเดือนสิบ การแสดงหนังตะลุง และมโนราห์'
+        ],
+        sections: [
+          {
+            heading: 'วัฒนธรรมที่ผูกพันกับธรรมชาติและศาสนา',
+            content: 'ประเพณีไทยในแต่ละภาคล้วนสะท้อนถึงวิถีชีวิตที่พึ่งพาธรรมชาติและการเกษตร เช่น ประเพณีบุญบั้งไฟของภาคอีสานเพื่อขอฝนให้ตกต้องตามฤดูกาล หรือประเพณีลอยกระทงและยี่เป็งเพื่อขอขมาพระแม่คงคา'
+          },
+          {
+            heading: 'การอนุรักษ์ภูมิปัญญาท้องถิ่น',
+            content: 'ในฐานะเยาวชน เราสามารถช่วยสืบสานภูมิปัญญาไทยได้ง่ายๆ ด้วยการเรียนรู้ประวัติความเป็นมา เข้าร่วมกิจกรรมประเพณีในชุมชน และช่วยอุดหนุนสินค้าหัตถกรรมท้องถิ่น เช่น ผ้าทอและเครื่องจักสาน'
+          }
+        ],
+        funFact: 'การแสดง "โนรา" (มโนราห์) ของภาคใต้ และ "ประเพณีสงกรานต์ในประเทศไทย" ได้รับการขึ้นทะเบียนเป็นมรดกภูมิปัญญาทางวัฒนธรรมที่จับต้องไม่ได้ขององค์การยูเนสโก (UNESCO) แล้ว!'
+      },
+      {
+        id: 'p-lesson-3',
+        level: 'primary',
+        category: 'เศรษฐศาสตร์',
+        title: 'เศรษฐศาสตร์น่ารู้และเศรษฐกิจพอเพียง',
+        subtitle: 'เข้าใจสินค้าและบริการ การออม การทำบัญชีรายรับ-รายจ่าย และหลัก 3 ห่วง 2 เงื่อนไข',
+        icon: '💰',
+        readTime: '5 นาที',
+        summaryPoints: [
+          'สินค้า คือ สิ่งที่จับต้องได้ (เช่น ดินสอ อาหาร) ส่วนบริการ คือ สิ่งที่จับต้องไม่ได้แต่ให้ความสะดวก (เช่น ตัดผม รถโดยสาร)',
+          'การออมเงินอย่างสม่ำเสมอช่วยสร้างความมั่นคงในอนาคตและมีเงินใช้ยามฉุกเฉิน',
+          'การจดบัญชีรายรับ-รายจ่าย ช่วยให้รู้ว่าเราใช้เงินไปกับสิ่งจำเป็นหรือสิ่งฟุ่มเฟือย',
+          'ปรัชญาของเศรษฐกิจพอเพียง ประกอบด้วย 3 ห่วง (พอประมาณ มีเหตุผล มีภูมิคุ้มกัน) และ 2 เงื่อนไข (ความรู้ คุณธรรม)'
+        ],
+        sections: [
+          {
+            heading: 'รู้จักแยกแยะ "ความจำเป็น" กับ "ความต้องการ"',
+            content: 'ก่อนซื้อของทุกครั้ง ควรถามตนเองว่าสิ่งนั้นจำเป็นต่อการดำรงชีวิตหรือการเรียนหรือไม่ (Need) หรือเป็นเพียงความอยากได้ชั่วคราว (Want) การฝึกคิดเช่นนี้จะช่วยให้เรามีเงินเหลือออมมากขึ้น'
+          },
+          {
+            heading: 'หลักปรัชญาของเศรษฐกิจพอเพียงสำหรับนักเรียน',
+            content: 'ในหลวงรัชกาลที่ 9 พระราชทานหลักเศรษฐกิจพอเพียงเพื่อให้คนไทยพึ่งพาตนเองได้ นักเรียนสามารถนำไปใช้ได้ทันที เช่น ใช้จ่ายค่าขนมอย่างพอประมาณ ตั้งใจเรียนเพื่อสร้างความรู้ และมีวินัยซื่อสัตย์ (คุณธรรม)'
+          }
+        ],
+        funFact: 'สูตรการออมเงินที่ได้ผลดีที่สุดคือ "ออมก่อนใช้" คือเมื่อได้ค่าขนมมา ให้แบ่งเงินส่วนหนึ่งหยอดกระปุกทันที จากนั้นจึงนำเงินที่เหลือไปใช้จ่าย'
+      },
+      {
+        id: 'p-lesson-4',
+        level: 'primary',
+        category: 'ภูมิศาสตร์',
+        title: 'ภูมิศาสตร์ไทย 6 ภูมิภาคและทรัพยากรธรรมชาติ',
+        subtitle: 'สำรวจลักษณะภูมิประเทศ ภูเขา แม่น้ำ และทรัพยากรสำคัญของประเทศไทย',
+        icon: '🗺️',
+        readTime: '5 นาที',
+        summaryPoints: [
+          'ประเทศไทยแบ่งตามลักษณะภูมิศาสตร์ได้ 6 ภูมิภาค: เหนือ ตะวันออกเฉียงเหนือ กลาง ตะวันออก ตะวันตก และใต้',
+          'ภาคเหนือมีทิวเขาสูงและเป็นต้นกำเนิดแม่น้ำสำคัญ 4 สาย (ปิง วัง ยม น่าน) ที่ไหลมารวมเป็นแม่น้ำเจ้าพระยา',
+          'ภาคกลางเป็นที่ราบลุ่มแม่น้ำอันอุดมสมบูรณ์ เป็นแหล่งปลูกข้าวที่สำคัญที่สุดของประเทศ',
+          'ภาคใต้มีลักษณะเป็นคาบสมุทร ขนาบด้วยอ่าวไทยและทะเลอันดามัน มีฝนตกชุกเกือบตลอดปี'
+        ],
+        sections: [
+          {
+            heading: 'ความหลากหลายของภูมิประเทศ 6 ภาค',
+            content: 'ภาคตะวันออกเฉียงเหนือเป็นที่ราบสูงโคราช มีแม่น้ำชีและแม่น้ำมูลไหลผ่าน ส่วนภาคตะวันตกมีทิวเขาถนนธงชัยและตะนาวศรีที่เป็นพรมแดนธรรมชาติ ขณะที่ภาคตะวันออกมีทั้งภูเขา ที่ราบชายฝั่ง และหมู่เกาะที่สวยงาม'
+          },
+          {
+            heading: 'การดูแลรักษาทรัพยากรธรรมชาติ',
+            content: 'ป่าไม้ ดิน น้ำ และสัตว์ป่า ล้วนมีความสำคัญต่อชีวิตมนุษย์ เราช่วยอนุรักษ์ได้ด้วยการประหยัดน้ำและไฟฟ้า ลดการใช้พลาสติกแบบครั้งเดียวทิ้ง และไม่ทิ้งขยะลงในแม่น้ำลำคลอง'
+          }
+        ],
+        funFact: 'ยอดเขาที่สูงที่สุดในประเทศไทยคือ "ดอยอินทนนท์" จังหวัดเชียงใหม่ มีความสูงถึง 2,565 เมตร จากระดับน้ำทะเลปานกลาง'
+      },
+
+      // ---------- ระดับมัธยมศึกษา (ม.1 - ม.6) ----------
+      {
+        id: 's-lesson-1',
+        level: 'secondary',
+        category: 'ประวัติศาสตร์',
+        title: 'วิธีการทางประวัติศาสตร์ 5 ขั้นตอน และหลักฐาน',
+        subtitle: 'กระบวนการสืบค้นและตรวจสอบข้อเท็จจริงทางประวัติศาสตร์อย่างเป็นระบบ',
+        icon: '🔍',
+        readTime: '6 นาที',
+        summaryPoints: [
+          'วิธีการทางประวัติศาสตร์มี 5 ขั้นตอน: 1. กำหนดหัวข้อ 2. รวบรวมหลักฐาน 3. ประเมินคุณค่าหลักฐาน 4. วิเคราะห์และสังเคราะห์ 5. เรียบเรียงและนำเสนอ',
+          'หลักฐานชั้นต้น (Primary Source) คือหลักฐานที่เกิดขึ้นร่วมสมัยกับเหตุการณ์ เช่น ศิลาจารึก จดหมายเหตุ โบราณสถาน',
+          'หลักฐานชั้นรอง (Secondary Source) คือหลักฐานที่เขียนขึ้นภายหลังโดยอ้างอิงจากหลักฐานชั้นต้น เช่น หนังสือเรียน งานวิจัย',
+          'การประเมินคุณค่าหลักฐานแบ่งเป็น "วิพากษ์วิธีภายนอก" (ตรวจความแท้จริง) และ "วิพากษ์วิธีภายใน" (ตรวจความน่าเชื่อถือของเนื้อหา)'
+        ],
+        sections: [
+          {
+            heading: 'ทำไมต้องใช้วิธีการทางประวัติศาสตร์?',
+            content: 'เพราะเหตุการณ์ในอดีตผ่านพ้นไปแล้ว นักประวัติศาสตร์จึงไม่สามารถสังเกตการณ์ได้โดยตรง การใช้วิธีการทางประวัติศาสตร์ช่วยคัดกรองอคติ ความคลาดเคลื่อน และทำให้ได้ข้อเท็จจริงที่ใกล้เคียงความจริงมากที่สุด'
+          },
+          {
+            heading: 'การจำแนกหลักฐานชั้นต้นและชั้นรอง',
+            content: 'หลักฐานชั้นต้นมีความน่าเชื่อถือสูงเพราะมาจากผู้เห็นเหตุการณ์โดยตรง เช่น บันทึกของลา ลูแบร์ ในสมัยสมเด็จพระนารายณ์มหาราช ส่วนหลักฐานชั้นรองช่วยให้เข้าใจภาพรวมได้ง่ายขึ้น แต่ต้องตรวจสอบว่าผู้เขียนอ้างอิงแหล่งข้อมูลใด'
+          }
+        ],
+        funFact: 'ทักษะ "การประเมินคุณค่าหลักฐาน" ในวิชาประวัติศาสตร์ สามารถนำมาประยุกต์ใช้ในการตรวจสอบข่าวปลอม (Fake News) บนโลกออนไลน์ในปัจจุบันได้เป็นอย่างดี!'
+      },
+      {
+        id: 's-lesson-2',
+        level: 'secondary',
+        category: 'ประวัติศาสตร์',
+        title: 'อารยธรรมโลกยุคโบราณ',
+        subtitle: 'รากฐานของมนุษยชาติ: เมโสโปเตเมีย อียิปต์ กรีก-โรมัน จีน และอินเดีย',
+        icon: '🏺',
+        readTime: '7 นาที',
+        summaryPoints: [
+          'เมโสโปเตเมีย (ลุ่มน้ำไทกริส-ยูเฟรทีส): กำเนิดอักษรคูนิฟอร์ม (ลิ่ม) และประมวลกฎหมายฮัมมูราบี',
+          'อียิปต์โบราณ (ลุ่มน้ำไนล์): อักษรไฮเออโรกลิฟิก พีระมิด การทำมัมมี่ และปฏิทินสุริยคติ',
+          'กรีก-โรมัน: ต้นกำเนิดประชาธิปไตย ปรัชญาตะวันตก กฎหมายสิบสองโต๊ะ และสถาปัตยกรรมโคลอสเซียม',
+          'จีนและอินเดีย: แหล่งกำเนิดศาสนาสำคัญ (พุทธ พราหมณ์-ฮินดู ลัทธิขงจื๊อ) กระดาษ เข็มทิศ และเลขศูนย์'
+        ],
+        sections: [
+          {
+            heading: 'อารยธรรมลุ่มแม่น้ำ: จุดเริ่มต้นของเมืองและรัฐ',
+            content: 'อารยธรรมโบราณส่วนใหญ่ถือกำเนิดบริเวณลุ่มแม่น้ำสายใหญ่ เช่น ไนล์ ไทกริส-ยูเฟรทีส สินธุ และฮวงโห เนื่องจากมีดินตะกอนอุดมสมบูรณ์ เหมาะแก่การเพาะปลูก จนเกิดชุมชนเมือง ระบบชลประทาน และตัวอักษร'
+          },
+          {
+            heading: 'มรดกจากกรีก-โรมันสู่โลกสมัยใหม่',
+            content: 'นครรัฐเอเธนส์ของกรีกได้วางรากฐานแนวคิดประชาธิปไตยและการใช้เหตุผล ส่วนจักรวรรดิโรมันได้วางระบบกฎหมาย (กฎหมายสิบสองโต๊ะ) และวิศวกรรมสาธารณูปโภค เช่น สะพานส่งน้ำและถนน ที่ยังเป็นต้นแบบมาจนถึงทุกวันนี้'
+          }
+        ],
+        funFact: 'ระบบการนับเวลา 1 ชั่วโมงมี 60 นาที และวงกลมมี 360 องศา ที่เราใช้กันทั่วโลกในปัจจุบัน มีต้นกำเนิดมาจากระบบเลขฐาน 60 ของชาวสุเมเรียนในเมโสโปเตเมีย!'
+      },
+      {
+        id: 's-lesson-3',
+        level: 'secondary',
+        category: 'หน้าที่พลเมือง',
+        title: 'การปฏิรูปสมัย ร.5 และการเปลี่ยนแปลงการปกครอง 2475',
+        subtitle: 'จุดเปลี่ยนสำคัญของรัฐไทยสู่ความทันสมัยและระบอบประชาธิปไตย',
+        icon: '⚖️',
+        readTime: '6 นาที',
+        summaryPoints: [
+          'รัชกาลที่ 5 ทรงปฏิรูปการปกครองส่วนกลางตั้งกระทรวง 12 กระทรวง และจัดตั้งมณฑลเทศาภิบาลเพื่อรวมอำนาจเข้าสู่ศูนย์กลาง',
+          'การเลิกทาสและเลิกระบบไพร่ในสมัย ร.5 เป็นการปลดปล่อยประชาชนให้มีเสรีภาพอย่างค่อยเป็นค่อยไปและไม่เสียเลือดเนื้อ',
+          'วันที่ 24 มิถุนายน พ.ศ. 2475 คณะราษฎรได้เปลี่ยนแปลงการปกครองจากสมบูรณาญาสิทธิราชย์เป็นประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข',
+          'พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว (ร.7) พระราชทานรัฐธรรมนูญฉบับถาวรฉบับแรกเมื่อวันที่ 10 ธันวาคม พ.ศ. 2475'
+        ],
+        sections: [
+          {
+            heading: 'การปฏิรูปประเทศสมัยรัชกาลที่ 5 เพื่อรับมือจักรวรรดินิยม',
+            content: 'ในยุคที่ชาติตะวันตกขยายอิทธิพลล่าอาณานิคมในเอเชียตะวันออกเฉียงใต้ รัชกาลที่ 5 ทรงวางรากฐานความทันสมัยทั้งระบบสาธารณูปโภค (รถไฟ ไปรษณีย์ โทรเลข) ระบบศาล กฎหมาย การศึกษา และทรงเจริญสัมพันธไมตรีกับยุโรป ทำให้สยามรักษาเอกราชไว้ได้'
+          },
+          {
+            heading: 'การเปลี่ยนแปลงการปกครอง พ.ศ. 2475',
+            content: 'เมื่อสังคมไทยมีชนชั้นกลางและปัญญาชนที่ได้รับการศึกษาจากตะวันตกมากขึ้น ประกอบกับภาวะเศรษฐกิจตกต่ำทั่วโลก คณะราษฎรจึงเสนอให้มีรัฐธรรมนูญเป็นกฎหมายสูงสุดในการปกครองประเทศ นำไปสู่การเปิดสมัยประชุมสภาผู้แทนราษฎรครั้งแรก'
+          }
+        ],
+        funFact: 'วันที่ 10 ธันวาคมของทุกปี ถูกกำหนดให้เป็น "วันรัฐธรรมนูญ" เพื่อรำลึกถึงวันที่พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวพระราชทานรัฐธรรมนูญแห่งราชอาณาจักรสยาม พ.ศ. 2475'
+      },
+      {
+        id: 's-lesson-4',
+        level: 'secondary',
+        category: 'เศรษฐศาสตร์',
+        title: 'กลไกราคา อุปสงค์-อุปทาน และกฎหมายพื้นฐาน',
+        subtitle: 'เข้าใจการทำงานของตลาดเสรี และสิทธิหน้าที่ตามกฎหมายในชีวิตประจำวัน',
+        icon: '📈',
+        readTime: '6 นาที',
+        summaryPoints: [
+          'กฎของอุปสงค์ (Demand): เมื่อราคาสินค้าสูงขึ้น ปริมาณความต้องการซื้อจะลดลง (แปรผกผัน)',
+          'กฎของอุปทาน (Supply): เมื่อราคาสินค้าสูงขึ้น ปริมาณความต้องการขายจะเพิ่มขึ้น (แปรผันตรง)',
+          'ราคาดุลยภาพ (Equilibrium Price) คือจุดที่ปริมาณเสนอซื้อเท่ากับปริมาณเสนอขายพอดี',
+          'กฎหมายแพ่งและพาณิชย์เกี่ยวข้องกับนิติกรรมสัญญา (เช่น ซื้อขาย เช่าทรัพย์) ส่วนกฎหมายอาญาเกี่ยวข้องกับความผิดและบทลงโทษต่อสังคม'
+        ],
+        sections: [
+          {
+            heading: 'กลไกราคาทำงานอย่างไรในตลาด?',
+            content: 'หากสินค้าใดมีคนต้องการซื้อมากแต่มีของน้อย (อุปสงค์ส่วนเกิน) ราคาจะปรับตัวสูงขึ้นเพื่อจูงใจให้ผู้ผลิตผลิตเพิ่ม ในทางกลับกัน หากสินค้าล้นตลาด (อุปทานส่วนเกิน) ผู้ขายจะต้องลดราคาลงเพื่อให้ขายสินค้าได้ จนเข้าสู่จุดดุลยภาพ'
+          },
+          {
+            heading: 'กฎหมายพื้นฐานที่เยาวชนควรรู้',
+            content: 'บุคคลจะบรรลุนิติภาวะเมื่ออายุครบ 20 ปีบริบูรณ์ หรือเมื่อสมรสตามกฎหมาย ผู้เยาว์สามารถทำนิติกรรมที่สมแก่ฐานานุรูปและจำเป็นต่อการดำรงชีพได้เอง (เช่น ซื้ออาหารหรืออุปกรณ์การเรียน) แต่นิติกรรมสำคัญต้องได้รับความยินยอมจากผู้แทนโดยชอบธรรม'
+          }
+        ],
+        funFact: 'ในทางกฎหมายอาญา มีหลักสำคัญคือ "บุคคลจะอ้างว่าไม่รู้กฎหมายเพื่อแก้ตัวให้พ้นจากความรับผิดไม่ได้" การเรียนรู้กฎหมายพื้นฐานจึงสำคัญมากสำหรับทุกคน'
+      }
+    ];
+
+    // ข้อมูลเส้นเวลาประวัติศาสตร์ (Timeline)
+    const TIMELINE_DATA = {
+      primary: [
+        {
+          id: 'pt-1',
+          eraName: 'สมัยสุโขทัย',
+          yearBE: 'พ.ศ. 1792 - 2006',
+          yearAD: 'ค.ศ. 1249 - 1463',
+          icon: '📜',
+          keyFigures: 'พ่อขุนศรีอินทราทิตย์, พ่อขุนรามคำแหงมหาราช, พระมหาธรรมราชาที่ 1 (ลิไทย)',
+          highlights: [
+            'พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์ "ลายสือไทย" เมื่อ พ.ศ. 1826',
+            'มีการปกครองแบบปิตุลาธิปไตย (พ่อปกครองลูก) และแขวนกระดิ่งหน้าประตูวัง',
+            'สร้างสรรค์งานศิลปะสุโขทัยที่งดงาม เช่น พระพุทธรูปปางลีลา และเครื่องสังคโลก'
+          ],
+          significance: 'เป็นจุดเริ่มต้นของอารยธรรมไทยด้านภาษา อักษรศาสตร์ และพระพุทธศาสนาลัทธิลังกาวงศ์ที่สืบทอดมาจนถึงปัจจุบัน'
+        },
+        {
+          id: 'pt-2',
+          eraName: 'สมัยอยุธยา',
+          yearBE: 'พ.ศ. 1893 - 2310',
+          yearAD: 'ค.ศ. 1350 - 1767',
+          icon: '⛵',
+          keyFigures: 'สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง), สมเด็จพระนเรศวรมหาราช, สมเด็จพระนารายณ์มหาราช',
+          highlights: [
+            'เป็นราชธานีที่ยาวนานถึง 417 ปี มีพระมหากษัตริย์ปกครอง 33 พระองค์',
+            'เป็นศูนย์กลางการค้าทางทะเลที่รุ่งเรือง มีชาวต่างชาติเข้ามาตั้งถิ่นฐานจำนวนมาก',
+            'สมเด็จพระนเรศวรมหาราชทรงทำยุทธหัตถีและประกาศอิสรภาพ'
+          ],
+          significance: 'วางรากฐานระบบการปกครอง กฎหมาย วรรณคดี และการทูตกับนานาชาติอย่างเข้มแข็ง'
+        },
+        {
+          id: 'pt-3',
+          eraName: 'สมัยธนบุรี',
+          yearBE: 'พ.ศ. 2310 - 2325',
+          yearAD: 'ค.ศ. 1767 - 1782',
+          icon: '⚔️',
+          keyFigures: 'สมเด็จพระเจ้าตากสินมหาราช',
+          highlights: [
+            'ทรงกอบกู้เอกราชคืนจากพม่าได้สำเร็จภายในเวลาเพียง 7 เดือนหลังเสียกรุง',
+            'ทรงรวบรวมชุมนุมต่างๆ ที่แตกแยกให้กลับมาเป็นปึกแผ่นเดียวกัน',
+            'ทรงฟื้นฟูเศรษฐกิจ การค้าสำเภากับจีน และทำนุบำรุงพระพุทธศาสนา'
+          ],
+          significance: 'แม้จะเป็นช่วงเวลาสั้นๆ เพียง 15 ปี แต่เป็นยุคสำคัญที่รักษาความเป็นชาติไทยไม่ให้สูญสิ้น'
+        },
+        {
+          id: 'pt-4',
+          eraName: 'สมัยรัตนโกสินทร์',
+          yearBE: 'พ.ศ. 2325 - ปัจจุบัน',
+          yearAD: 'ค.ศ. 1782 - ปัจจุบัน',
+          icon: '👑',
+          keyFigures: 'พระมหากษัตริย์แห่งราชวงศ์จักรี รัชกาลที่ 1 - รัชกาลที่ 10',
+          highlights: [
+            'รัชกาลที่ 1 ทรงสถาปนากรุงเทพมหานครและสร้างพระบรมมหาราชวัง',
+            'รัชกาลที่ 5 ทรงเลิกทาสและปฏิรูปประเทศให้ทันสมัยทัดเทียมตะวันตก',
+            'เปลี่ยนแปลงการปกครองสู่ระบอบประชาธิปไตยใน พ.ศ. 2475 และพัฒนาสู่ยุคดิจิทัล'
+          ],
+          significance: 'เป็นยุคแห่งการสร้างชาติสมัยใหม่ การรักษาเอกราช และการพัฒนาประเทศไทยสู่เวทีโลก'
+        }
+      ],
+      secondary: [
+        {
+          id: 'st-1',
+          eraName: 'อารยธรรมลุ่มน้ำโบราณ',
+          yearBE: 'ราว 2,957 - 57 ปีก่อน พ.ศ.',
+          yearAD: 'ราว 3,500 - 600 ปีก่อน ค.ศ.',
+          icon: '🏺',
+          keyFigures: 'พระเจ้าฮัมมูราบี (บาบิโลน), ฟาโรห์คูฟู (อียิปต์), ขงจื๊อ (จีน)',
+          highlights: [
+            'กำเนิดตัวอักษรครั้งแรกของโลก (อักษรคูนิฟอร์มและไฮเออโรกลิฟิก)',
+            'การก่อสร้างพีระมิดแห่งกิซา และประมวลกฎหมายฮัมมูราบี',
+            'พัฒนาการระบบชลประทาน ปฏิทิน และคณิตศาสตร์ยุคแรก'
+          ],
+          significance: 'เป็นการเปลี่ยนผ่านของมนุษยชาติจากสังคมเร่ร่อนสู่สังคมเมือง รัฐ และการบันทึกประวัติศาสตร์'
+        },
+        {
+          id: 'st-2',
+          eraName: 'ยุคคลาสสิก กรีก-โรมัน',
+          yearBE: 'ราว 43 ปีก่อน พ.ศ. - พ.ศ. 1019',
+          yearAD: 'ราว 500 ปีก่อน ค.ศ. - ค.ศ. 476',
+          icon: '🏛️',
+          keyFigures: 'โสกราตีส, เพลโต, อริสโตเติล, จูเลียส ซีซาร์',
+          highlights: [
+            'นครรัฐเอเธนส์วางรากฐานระบอบประชาธิปไตยทางตรง',
+            'ความรุ่งเรืองด้านปรัชญา วิทยาศาสตร์ และกีฬาโอลิมปิกโบราณ',
+            'จักรวรรดิโรมันสร้างกฎหมายสิบสองโต๊ะและขยายอิทธิพลทั่วยุโรปและเมดิเตอร์เรเนียน'
+          ],
+          significance: 'เป็นรากฐานทางภูมิปัญญา การเมืองการปกครอง และระบบกฎหมายของอารยธรรมตะวันตก'
+        },
+        {
+          id: 'st-3',
+          eraName: 'ยุคฟื้นฟูฯ & ปฏิวัติอุตสาหกรรม',
+          yearBE: 'พ.ศ. 1943 - 2393',
+          yearAD: 'ค.ศ. 1400 - 1850',
+          icon: '⚙️',
+          keyFigures: 'เลโอนาร์โด ดา วินชี, กาลิเลโอ, เจมส์ วัตต์',
+          highlights: [
+            'ยุคเรอเนสซองส์ (Renaissance) ฟื้นฟูศิลปวิทยาการและแนวคิดมนุษยนิยม',
+            'การประดิษฐ์เครื่องจักรไอน้ำในอังกฤษนำไปสู่การปฏิวัติอุตสาหกรรม',
+            'เกิดระบบโรงงาน การคมนาคมทางรถไฟ และลัทธิจักรวรรดินิยมใหม่'
+          ],
+          significance: 'เปลี่ยนโครงสร้างเศรษฐกิจโลกจากเกษตรกรรมสู่ระบบอุตสาหกรรมและทุนนิยมสมัยใหม่'
+        },
+        {
+          id: 'st-4',
+          eraName: 'ปฏิรูปสยาม ร.5 & ปฏิวัติ 2475',
+          yearBE: 'พ.ศ. 2411 - 2475',
+          yearAD: 'ค.ศ. 1868 - 1932',
+          icon: '⚖️',
+          keyFigures: 'รัชกาลที่ 5, กรมพระยาดำรงราชานุภาพ, รัชกาลที่ 7, คณะราษฎร',
+          highlights: [
+            'การเลิกทาส ปฏิรูประบบกระทรวง และสร้างทางรถไฟสายแรกของไทย',
+            'สยามสามารถรักษาเอกราชไว้ได้ท่ามกลางยุคล่าอาณานิคมในเอเชีย',
+            '24 มิถุนายน 2475 เปลี่ยนแปลงการปกครองสู่ระบอบประชาธิปไตยมีรัฐธรรมนูญ'
+          ],
+          significance: 'วางรากฐานรัฐชาติสมัยใหม่ (Modern Nation-State) และสิทธิเสรีภาพของพลเมืองไทย'
+        },
+        {
+          id: 'st-5',
+          eraName: 'โลกยุคใหม่และโลกาภิวัตน์',
+          yearBE: 'พ.ศ. 2488 - ปัจจุบัน',
+          yearAD: 'ค.ศ. 1945 - ปัจจุบัน',
+          icon: '🌐',
+          keyFigures: 'องค์การสหประชาชาติ (UN), สมาคมอาเซียน (ASEAN)',
+          highlights: [
+            'หลังสงครามโลกครั้งที่ 2 เกิดองค์การสหประชาชาติเพื่อรักษาสันติภาพ',
+            'ยุคสงครามเย็นระหว่างค่ายเสรีประชาธิปไตยและค่ายคอมมิวนิสต์ (สิ้นสุด พ.ศ. 2534)',
+            'การก่อตั้งอาเซียน (พ.ศ. 2510) และการก้าวเข้าสู่ยุคอินเทอร์เน็ตและปัญญาประดิษฐ์'
+          ],
+          significance: 'โลกเชื่อมโยงกันอย่างไร้พรมแดน ทั้งด้านเศรษฐกิจ วัฒนธรรม และความร่วมมือระดับนานาชาติ'
+        }
+      ]
+    };
+
+    // ข้อมูลบัตรคำ 3 มิติ (Flashcards) ระดับละ 8 ใบ
+    const FLASHCARDS_DATA = {
+      primary: [
+        { id: 'pfc-1', category: 'ประวัติศาสตร์', front: 'ลายสือไทย', back: 'ตัวอักษรไทยรุ่นแรกที่พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์ขึ้นเมื่อ พ.ศ. 1826 ในสมัยสุโขทัย' },
+        { id: 'pfc-2', category: 'ประวัติศาสตร์', front: 'กรุงศรีอยุธยาเป็นราชธานีกี่ปี?', back: 'ยาวนานถึง 417 ปี (พ.ศ. 1893 - 2310) โดยมีพระมหากษัตริย์ปกครองทั้งหมด 33 พระองค์' },
+        { id: 'pfc-3', category: 'ประวัติศาสตร์', front: 'ผู้สถาปนากรุงธนบุรี', back: 'สมเด็จพระเจ้าตากสินมหาราช ทรงกอบกู้เอกราชและสถาปนากรุงธนบุรีเมื่อ พ.ศ. 2310' },
+        { id: 'pfc-4', category: 'หน้าที่พลเมือง', front: 'ประเพณีบุญบั้งไฟ', back: 'ประเพณีสำคัญของภาคตะวันออกเฉียงเหนือ (อีสาน) จัดขึ้นเพื่อบูชาพญาแถนและขอฝนให้ตกต้องตามฤดูกาล' },
+        { id: 'pfc-5', category: 'หน้าที่พลเมือง', front: 'ประเพณีชักพระ', back: 'ประเพณีสำคัญของภาคใต้ จัดขึ้นหลังวันออกพรรษา เพื่ออัญเชิญพระพุทธรูปประดิษฐานบนบุษบกแห่ไปทางบกหรือทางน้ำ' },
+        { id: 'pfc-6', category: 'เศรษฐศาสตร์', front: '3 ห่วง ในเศรษฐกิจพอเพียง', back: '1. ความพอประมาณ  2. ความมีเหตุผล  3. การมีภูมิคุ้มกันที่ดีในตัว' },
+        { id: 'pfc-7', category: 'เศรษฐศาสตร์', front: 'ความต่างของ "สินค้า" และ "บริการ"', back: 'สินค้า คือสิ่งที่จับต้องได้ (เช่น หนังสือ ขนม) ส่วนบริการ คือสิ่งที่จับต้องไม่ได้แต่ให้ความสะดวกสบาย (เช่น การตัดผม รถเมล์)' },
+        { id: 'pfc-8', category: 'ภูมิศาสตร์', front: 'ต้นกำเนิดแม่น้ำเจ้าพระยา', back: 'เกิดจากการไหลมารวมกันของแม่น้ำ 4 สายจากภาคเหนือ ได้แก่ ปิง วัง ยม และน่าน ที่จังหวัดนครสวรรค์' }
+      ],
+      secondary: [
+        { id: 'sfc-1', category: 'ประวัติศาสตร์', front: 'หลักฐานชั้นต้น (Primary Source)', back: 'หลักฐานที่เกิดขึ้นร่วมสมัยกับเหตุการณ์ หรือบันทึกโดยผู้ที่อยู่ในเหตุการณ์โดยตรง เช่น ศิลาจารึก จดหมายเหตุ โบราณวัตถุ' },
+        { id: 'sfc-2', category: 'ประวัติศาสตร์', front: 'วิพากษ์วิธีภายนอก vs ภายใน', back: 'ภายนอก = ตรวจสอบความแท้จริงของหลักฐาน (ของจริงหรือปลอม) | ภายใน = ตรวจสอบความน่าเชื่อถือและอคติของเนื้อหา' },
+        { id: 'sfc-3', category: 'ประวัติศาสตร์', front: 'ประมวลกฎหมายฮัมมูราบี', back: 'กฎหมายลายลักษณ์อักษรยุคแรกของโลกจากอารยธรรมเมโสโปเตเมีย (บาบิโลน) มีหลักการ "ตาต่อตา ฟันต่อฟัน"' },
+        { id: 'sfc-4', category: 'ประวัติศาสตร์', front: 'อักษรไฮเออโรกลิฟิก', back: 'อักษรภาพศักดิ์สิทธิ์ของชาวอียิปต์โบราณ ใช้จารึกบนผนังวิหาร พีระมิด และกระดาษปาปิรุส' },
+        { id: 'sfc-5', category: 'หน้าที่พลเมือง', front: 'มณฑลเทศาภิบาล', back: 'ระบบการปกครองส่วนภูมิภาคที่รัชกาลที่ 5 ทรงจัดตั้งขึ้นเพื่อรวมอำนาจเข้าสู่ส่วนกลางและป้องกันการแทรกแซงจากต่างชาติ' },
+        { id: 'sfc-6', category: 'หน้าที่พลเมือง', front: 'วันที่ 24 มิถุนายน พ.ศ. 2475', back: 'วันที่คณะราษฎรเปลี่ยนแปลงการปกครองของไทยจากระบอบสมบูรณาญาสิทธิราชย์เป็นระบอบประชาธิปไตยที่มีรัฐธรรมนูญ' },
+        { id: 'sfc-7', category: 'เศรษฐศาสตร์', front: 'กฎของอุปสงค์ (Law of Demand)', back: 'เมื่อราคาสินค้าสูงขึ้น ปริมาณความต้องการซื้อจะลดลง และเมื่อราคาลดลง ปริมาณความต้องการซื้อจะเพิ่มขึ้น (แปรผกผัน)' },
+        { id: 'sfc-8', category: 'เศรษฐศาสตร์', front: 'ราคาดุลยภาพ (Equilibrium Price)', back: 'ระดับราคาที่ปริมาณความต้องการซื้อ (อุปสงค์) เท่ากับปริมาณความต้องการขาย (อุปทาน) พอดี ทำให้ไม่มีสินค้าขาดหรือล้นตลาด' }
+      ]
+    };
+
+    // ข้อมูลแบบทดสอบ (Quiz) ระดับละ 8 ข้อ
+    const QUIZ_DATA = {
+      primary: [
+        {
+          question: 'พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์ "ลายสือไทย" ขึ้นในสมัยใด?',
+          options: ['สมัยสุโขทัย', 'สมัยอยุธยา', 'สมัยธนบุรี', 'สมัยรัตนโกสินทร์'],
+          correctIndex: 0,
+          explanation: 'พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์ลายสือไทยเมื่อ พ.ศ. 1826 ในสมัยอาณาจักรสุโขทัย'
+        },
+        {
+          question: 'อาณาจักรใดของไทยที่เป็นราชธานียาวนานที่สุดถึง 417 ปี?',
+          options: ['อาณาจักรสุโขทัย', 'อาณาจักรอยุธยา', 'อาณาจักรธนบุรี', 'อาณาจักรล้านนา'],
+          correctIndex: 1,
+          explanation: 'กรุงศรีอยุธยาเป็นราชธานีตั้งแต่ พ.ศ. 1893 ถึง 2310 รวมระยะเวลายาวนานถึง 417 ปี'
+        },
+        {
+          question: 'ประเพณี "ยี่เป็ง" และการทำร่มบ่อสร้าง เป็นเอกลักษณ์ของภูมิภาคใด?',
+          options: ['ภาคกลาง', 'ภาคใต้', 'ภาคเหนือ', 'ภาคตะวันออกเฉียงเหนือ'],
+          correctIndex: 2,
+          explanation: 'ประเพณียี่เป็ง (ลอยกระทงและโคมลอย) และหัตถกรรมร่มบ่อสร้าง เป็นวัฒนธรรมเด่นของภาคเหนือ'
+        },
+        {
+          question: 'ข้อใดจัดเป็น "บริการ" ในทางเศรษฐศาสตร์?',
+          options: ['สมุดและดินสอ', 'ขนมปังและนมกล่อง', 'การตัดผมและรถโดยสารประจำทาง', 'จักรยานและรองเท้าผ้าใบ'],
+          correctIndex: 2,
+          explanation: 'บริการคือสิ่งที่จับต้องไม่ได้แต่ให้ความสะดวกสบายแก่ผู้รับบริการ เช่น การตัดผม การโดยสารรถ'
+        },
+        {
+          question: 'หลัก "2 เงื่อนไข" ในปรัชญาของเศรษฐกิจพอเพียง คือข้อใด?',
+          options: ['ความรู้ และ คุณธรรม', 'การออม และ การลงทุน', 'พอประมาณ และ มีเหตุผล', 'ความขยัน และ ความอดทน'],
+          correctIndex: 0,
+          explanation: 'ปรัชญาของเศรษฐกิจพอเพียงประกอบด้วย 3 ห่วง (พอประมาณ มีเหตุผล มีภูมิคุ้มกัน) และ 2 เงื่อนไข คือ ความรู้ และ คุณธรรม'
+        },
+        {
+          question: 'แม่น้ำ 4 สายใดที่ไหลมารวมกันเป็นแม่น้ำเจ้าพระยา?',
+          options: ['ชี มูล โขง สงคราม', 'ปิง วัง ยม น่าน', 'ตาปี ปัตตานี กระบุรี ตรัง', 'บางปะกง ท่าจีน แม่กลอง ป่าสัก'],
+          correctIndex: 1,
+          explanation: 'แม่น้ำปิง วัง ยม และน่าน ไหลจากภาคเหนือมารวมกันที่ปากน้ำโพ จังหวัดนครสวรรค์ เกิดเป็นแม่น้ำเจ้าพระยา'
+        },
+        {
+          question: 'การแสดง "หนังตะลุง" และ "มโนราห์" เป็นศิลปวัฒนธรรมประจำภาคใด?',
+          options: ['ภาคเหนือ', 'ภาคกลาง', 'ภาคตะวันออกเฉียงเหนือ', 'ภาคใต้'],
+          correctIndex: 3,
+          explanation: 'หนังตะลุงและมโนราห์ (โนรา) เป็นศิลปะการแสดงพื้นบ้านอันเลื่องชื่อของภาคใต้'
+        },
+        {
+          question: 'ยอดเขาที่สูงที่สุดในประเทศไทยคือดอยใด?',
+          options: ['ดอยสุเทพ', 'ดอยอ่างขาง', 'ดอยอินทนนท์', 'ภูกระดึง'],
+          correctIndex: 2,
+          explanation: 'ดอยอินทนนท์ จังหวัดเชียงใหม่ เป็นยอดเขาที่สูงที่สุดในประเทศไทย สูง 2,565 เมตรจากระดับน้ำทะเล'
+        }
+      ],
+      secondary: [
+        {
+          question: 'ขั้นตอนใดในวิธีการทางประวัติศาสตร์ที่ต้องใช้ "วิพากษ์วิธีภายนอกและภายใน"?',
+          options: ['การกำหนดหัวข้อ', 'การรวบรวมหลักฐาน', 'การประเมินคุณค่าของหลักฐาน', 'การเรียบเรียงและนำเสนอ'],
+          correctIndex: 2,
+          explanation: 'การประเมินคุณค่าของหลักฐานใช้วิพากษ์วิธีภายนอก (ตรวจความแท้จริง) และวิพากษ์วิธีภายใน (ตรวจความน่าเชื่อถือของเนื้อหา)'
+        },
+        {
+          question: 'ข้อใดต่อไปนี้จัดเป็น "หลักฐานชั้นต้น" (Primary Source)?',
+          options: ['หนังสือเรียนวิชาประวัติศาสตร์ ม.4', 'ศิลาจารึกหลักที่ 1', 'สารานุกรมประวัติศาสตร์ไทย', 'บทความวิเคราะห์ประวัติศาสตร์ในนิตยสาร'],
+          correctIndex: 1,
+          explanation: 'ศิลาจารึกหลักที่ 1 เป็นหลักฐานที่สร้างขึ้นร่วมสมัยกับเหตุการณ์ จึงจัดเป็นหลักฐานชั้นต้น ส่วนตัวเลือกอื่นเป็นหลักฐานชั้นรอง'
+        },
+        {
+          question: 'อารยธรรมเมโสโปเตเมียถือกำเนิดขึ้นบริเวณลุ่มแม่น้ำสายใด?',
+          options: ['แม่น้ำไนล์', 'แม่น้ำสินธุ', 'แม่น้ำฮวงโห', 'แม่น้ำไทกริสและยูเฟรทีส'],
+          correctIndex: 3,
+          explanation: 'เมโสโปเตเมียแปลว่า "ดินแดนระหว่างแม่น้ำทั้งสอง" ซึ่งหมายถึงแม่น้ำไทกริสและแม่น้ำยูเฟรทีส'
+        },
+        {
+          question: 'นครรัฐเอเธนส์ของอารยธรรมกรีกโบราณ มีความโดดเด่นด้านใดมากที่สุด?',
+          options: ['การทำมัมมี่และสร้างพีระมิด', 'การวางรากฐานระบอบประชาธิปไตยและปรัชญา', 'การประดิษฐ์กระดาษและเข็มทิศ', 'การออกประมวลกฎหมายฮัมมูราบี'],
+          correctIndex: 1,
+          explanation: 'นครรัฐเอเธนส์เป็นต้นกำเนิดของระบอบประชาธิปไตยทางตรงและเป็นศูนย์กลางของนักปรัชญาสำคัญ เช่น โสกราตีส เพลโต'
+        },
+        {
+          question: 'การปฏิรูปการปกครองส่วนภูมิภาคในสมัยรัชกาลที่ 5 มีการจัดตั้งระบบใดขึ้น?',
+          options: ['ระบบจตุสดมภ์', 'ระบบมณฑลเทศาภิบาล', 'ระบบพ่อปกครองลูก', 'ระบบศักดินา'],
+          correctIndex: 1,
+          explanation: 'รัชกาลที่ 5 ทรงจัดตั้งระบบมณฑลเทศาภิบาลเพื่อรวมอำนาจการปกครองหัวเมืองเข้าสู่ส่วนกลางอย่างมีประสิทธิภาพ'
+        },
+        {
+          question: 'เหตุการณ์เปลี่ยนแปลงการปกครองของไทยจากสมบูรณาญาสิทธิราชย์เป็นประชาธิปไตย เกิดขึ้นเมื่อใด?',
+          options: ['24 มิถุนายน พ.ศ. 2475', '10 ธันวาคม พ.ศ. 2475', '23 ตุลาคม พ.ศ. 2453', '6 เมษายน พ.ศ. 2325'],
+          correctIndex: 0,
+          explanation: 'คณะราษฎรเปลี่ยนแปลงการปกครองเมื่อวันที่ 24 มิถุนายน พ.ศ. 2475 ส่วนวันที่ 10 ธันวาคม พ.ศ. 2475 คือวันพระราชทานรัฐธรรมนูญฉบับถาวร'
+        },
+        {
+          question: 'ตาม "กฎของอุปสงค์" หากราคาของทุเรียนปรับตัวสูงขึ้นมาก จะส่งผลอย่างไร (ปัจจัยอื่นคงที่)?',
+          options: ['ปริมาณความต้องการซื้อจะเพิ่มขึ้น', 'ปริมาณความต้องการซื้อจะลดลง', 'ปริมาณความต้องการขายจะลดลง', 'ราคาดุลยภาพจะลดลงทันที'],
+          correctIndex: 1,
+          explanation: 'กฎของอุปสงค์ระบุว่าราคาสินค้าและปริมาณเสนอซื้อมีความสัมพันธ์แบบแปรผกผัน เมื่อราคาสูงขึ้น คนจะซื้อลดลง'
+        },
+        {
+          question: 'ตามประมวลกฎหมายแพ่งและพาณิชย์ของไทย บุคคลจะบรรลุนิติภาวะเมื่ออายุครบกี่ปีบริบูรณ์?',
+          options: ['15 ปีบริบูรณ์', '18 ปีบริบูรณ์', '20 ปีบริบูรณ์', '25 ปีบริบูรณ์'],
+          correctIndex: 2,
+          explanation: 'ตามกฎหมายไทย บุคคลจะพ้นจากภาวะผู้เยาว์และบรรลุนิติภาวะเมื่อมีอายุครบ 20 ปีบริบูรณ์ หรือเมื่อทำการสมรสตามกฎหมาย'
+        }
+      ]
+    };
+
+    /* =========================================================================
+       2. การจัดการสถานะ (State) และ LocalStorage
+       ========================================================================= */
+    const STORAGE_KEY = 'thaiSocialStudiesProgress_v1';
+
+    let appState = {
+      level: 'primary',          // 'primary' | 'secondary'
+      tab: 'lessons',            // 'lessons' | 'timeline' | 'flashcards' | 'quiz'
+      selectedCategory: 'ทั้งหมด',
+      eraMode: 'BE',             // 'BE' (พ.ศ.) | 'AD' (ค.ศ.)
+      selectedTimelineIndex: 0,
+      currentLessonId: null,
+      // สถานะบัตรคำ
+      flashcardsOrder: [],
+      flashcardIndex: 0,
+      isCardFlipped: false,
+      // สถานะแบบทดสอบ
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      quizFinished: false
+    };
+
+    // ข้อมูลความก้าวหน้าที่บันทึกใน localStorage
+    let userProgress = loadProgress();
+
+    function getDefaultProgress() {
+      return {
+        xp: 0,
+        completedLessons: [],
+        masteredFlashcards: [],
+        highScores: { primary: 0, secondary: 0 }
+      };
+    }
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            xp: Number(parsed.xp) || 0,
+            completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
+            masteredFlashcards: Array.isArray(parsed.masteredFlashcards) ? parsed.masteredFlashcards : [],
+            highScores: {
+              primary: Number(parsed.highScores?.primary) || 0,
+              secondary: Number(parsed.highScores?.secondary) || 0
+            }
+          };
+        }
+      } catch (e) {
+        console.error('ไม่สามารถโหลดข้อมูลความก้าวหน้าได้:', e);
+      }
+      return getDefaultProgress();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+      } catch (e) {
+        console.error('ไม่สามารถบันทึกข้อมูลความก้าวหน้าได้:', e);
+      }
+      updateHeaderProgressUI();
+    }
+
+    /* =========================================================================
+       3. ระบบแจ้งเตือน Toast และคำนวณแถบความก้าวหน้า
+       ========================================================================= */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-navy-900 border-gold-500 text-cream-50' : 'bg-brick-600 border-brick-500 text-white';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border-l-4 shadow-xl text-sm font-heading flex items-center gap-2 animate-fade-in ${bgClass}`;
+      toast.innerHTML = `<span>${type === 'success' ? '✨' : 'ℹ️'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function updateHeaderProgressUI() {
+      // อัปเดตคะแนน XP
+      document.getElementById('xp-display').textContent = `${userProgress.xp} XP`;
+
+      // คำนวณ % ความก้าวหน้าของระดับชั้นปัจจุบัน (บทเรียน 4 + บัตรคำ 8 = 12 รายการ)
+      const levelLessons = LESSONS_DATA.filter(l => l.level === appState.level);
+      const levelFlashcards = FLASHCARDS_DATA[appState.level];
+      const totalItems = levelLessons.length + levelFlashcards.length;
+
+      const doneLessons = levelLessons.filter(l => userProgress.completedLessons.includes(l.id)).length;
+      const doneFlashcards = levelFlashcards.filter(f => userProgress.masteredFlashcards.includes(f.id)).length;
+
+      const percent = Math.round(((doneLessons + doneFlashcards) / totalItems) * 100);
+      const levelName = appState.level === 'primary' ? 'ประถมศึกษา' : 'มัธยมศึกษา';
+
+      document.getElementById('progress-label').textContent = `ความก้าวหน้า${levelName}: ${percent}%`;
+      document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+    }
+
+    /* =========================================================================
+       4. การสลับช่วงชั้น (Level) และสลับแท็บ (Tabs)
+       ========================================================================= */
+    function switchLevel(level) {
+      appState.level = level;
+      appState.selectedCategory = 'ทั้งหมด';
+      appState.selectedTimelineIndex = 0;
+
+      // รีเซ็ตลำดับบัตรคำและแบบทดสอบให้ตรงกับระดับใหม่
+      initFlashcardsForLevel();
+      resetQuizState();
+
+      // อัปเดตสไตล์ปุ่มสลับระดับ
+      const btnPrimary = document.getElementById('btn-level-primary');
+      const btnSecondary = document.getElementById('btn-level-secondary');
+
+      if (level === 'primary') {
+        btnPrimary.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 bg-gold-500 text-navy-900 shadow-md';
+        btnSecondary.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5 text-cream-200 hover:bg-navy-700';
+      } else {
+        btnSecondary.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 bg-gold-500 text-navy-900 shadow-md';
+        btnPrimary.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5 text-cream-200 hover:bg-navy-700';
+      }
+
+      // อัปเดตข้อความ Badge และเรนเดอร์ทุกส่วน
+      document.getElementById('lessons-level-badge').textContent =
+        level === 'primary' ? 'ระดับประถมศึกษา (ป.4 - ป.6)' : 'ระดับมัธยมศึกษา (ม.1 - ม.6)';
+      document.getElementById('timeline-title').textContent =
+        level === 'primary' ? 'เส้นเวลาอาณาจักรไทย 4 ยุคสมัย' : 'เส้นเวลาอารยธรรมโลกและประวัติศาสตร์ไทยยุคใหม่';
+      document.getElementById('quiz-title').textContent =
+        level === 'primary' ? 'แบบทดสอบระดับประถมศึกษา (ป.4 - ป.6)' : 'แบบทดสอบระดับมัธยมศึกษา (ม.1 - ม.6)';
+
+      updateHeaderProgressUI();
+      renderCategoryFilters();
+      renderLessons();
+      renderTimeline();
+      renderFlashcard();
+      renderQuiz();
+    }
+
+    function switchTab(tabName) {
+      appState.tab = tabName;
+      const tabs = ['lessons', 'timeline', 'flashcards', 'quiz'];
+
+      tabs.forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-navy-800 text-cream-50 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-slate-600 hover:bg-cream-200 hover:text-navy-900';
+        }
+      });
+    }
+
+    /* =========================================================================
+       5. แท็บ 1: บทเรียน (Lessons) และ Modal อ่านบทเรียน
+       ========================================================================= */
+    function renderCategoryFilters() {
+      const categories = ['ทั้งหมด', 'ประวัติศาสตร์', 'หน้าที่พลเมือง', 'เศรษฐศาสตร์', 'ภูมิศาสตร์'];
+      const container = document.getElementById('category-filters');
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const isActive = appState.selectedCategory === cat;
+        const btn = document.createElement('button');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          appState.selectedCategory = cat;
+          renderCategoryFilters();
+          renderLessons();
+        };
+        btn.className = isActive
+          ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold bg-navy-800 text-cream-50 shadow-sm transition-all'
+          : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-heading font-medium bg-white text-slate-600 border border-cream-300 hover:bg-cream-200 transition-all';
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLessons() {
+      const searchQuery = document.getElementById('lesson-search').value.trim().toLowerCase();
+      const grid = document.getElementById('lessons-grid');
+      grid.innerHTML = '';
+
+      const filtered = LESSONS_DATA.filter(lesson => {
+        const matchLevel = lesson.level === appState.level;
+        const matchCat = appState.selectedCategory === 'ทั้งหมด' || lesson.category === appState.selectedCategory;
+        const matchSearch =
+          lesson.title.toLowerCase().includes(searchQuery) ||
+          lesson.subtitle.toLowerCase().includes(searchQuery) ||
+          lesson.category.toLowerCase().includes(searchQuery);
+        return matchLevel && matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-cream-300 p-10 text-center">
+            <p class="text-3xl mb-2">🔍</p>
+            <p class="font-heading font-semibold text-navy-900">ไม่พบบทเรียนที่ค้นหา</p>
+            <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(lesson => {
+        const isCompleted = userProgress.completedLessons.includes(lesson.id);
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-cream-300 shadow-sm hover:shadow-lg transition-all duration-200 p-6 flex flex-col justify-between group cursor-pointer';
+        card.onclick = () => openLessonModal(lesson.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-cream-100 border border-cream-300 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                ${lesson.icon}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 justify-end">
+                <span class="px-2.5 py-1 rounded-full text-xs font-heading font-medium bg-navy-800/10 text-navy-800">
+                  ${lesson.category}
+                </span>
+                ${
+                  isCompleted
+                    ? '<span class="px-2.5 py-1 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">✓ เรียนจบแล้ว</span>'
+                    : '<span class="px-2.5 py-1 rounded-full text-xs font-heading font-medium bg-gold-500/15 text-gold-600">+20 XP</span>'
+                }
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 group-hover:text-brick-600 transition-colors mb-2">${lesson.title}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">${lesson.subtitle}</p>
+          </div>
+
+          <div class="pt-4 border-t border-cream-200 flex items-center justify-between text-xs font-heading">
+            <span class="text-slate-500 flex items-center gap-1">⏱️ ใช้เวลาอ่าน ${lesson.readTime}</span>
+            <span class="text-navy-800 font-semibold group-hover:translate-x-1 transition-transform">เข้าสู่บทเรียน →</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openLessonModal(lessonId) {
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      appState.currentLessonId = lessonId;
+      const isCompleted = userProgress.completedLessons.includes(lessonId);
+
+      document.getElementById('modal-lesson-category').textContent = `${lesson.category} • ใช้เวลาอ่าน ${lesson.readTime}`;
+      document.getElementById('modal-lesson-title').textContent = `${lesson.icon} ${lesson.title}`;
+
+      const body = document.getElementById('modal-lesson-body');
+      body.innerHTML = `
+        <!-- กล่องสรุปประเด็นสำคัญ -->
+        <div class="bg-white rounded-xl border-l-4 border-navy-800 p-5 shadow-sm">
+          <h4 class="font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+            <span>📌</span> สรุปประเด็นสำคัญ
+          </h4>
+          <ul class="space-y-2 text-sm sm:text-base">
+            ${lesson.summaryPoints.map(pt => `<li class="flex items-start gap-2"><span class="text-gold-600 mt-1">•</span><span>${pt}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- เนื้อหาหลัก -->
+        <div class="space-y-4">
+          ${lesson.sections.map(sec => `
+            <div class="bg-white rounded-xl border border-cream-300 p-5">
+              <h4 class="font-heading font-bold text-lg text-navy-900 mb-2">${sec.heading}</h4>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${sec.content}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- กล่องเกร็ดความรู้ -->
+        <div class="bg-gold-500/15 rounded-xl border border-gold-500/40 p-5">
+          <h4 class="font-heading font-bold text-navy-900 mb-1.5 flex items-center gap-2">
+            <span>💡</span> เกร็ดความรู้น่ารู้ (Did You Know?)
+          </h4>
+          <p class="text-sm sm:text-base text-slate-800">${lesson.funFact}</p>
+        </div>
+      `;
+
+      // อัปเดตปุ่มเรียนจบแล้ว
+      const btnComplete = document.getElementById('btn-complete-lesson');
+      if (isCompleted) {
+        btnComplete.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-heading font-semibold text-sm shadow-sm flex items-center gap-2 cursor-default';
+        btnComplete.innerHTML = '<span>✓</span><span>เรียนจบบทเรียนนี้แล้ว</span>';
+      } else {
+        btnComplete.className = 'px-6 py-2.5 rounded-xl bg-gradient-to-r from-navy-800 to-navy-700 hover:from-navy-700 hover:to-navy-800 text-white font-heading font-semibold text-sm shadow-md transition-all flex items-center gap-2';
+        btnComplete.innerHTML = '<span>✅</span><span>บันทึกว่าเรียนจบแล้ว (+20 XP)</span>';
+      }
+
+      const modal = document.getElementById('lesson-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLessonModal() {
+      const modal = document.getElementById('lesson-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function completeCurrentLesson() {
+      const id = appState.currentLessonId;
+      if (!id) return;
+
+      if (!userProgress.completedLessons.includes(id)) {
+        userProgress.completedLessons.push(id);
+        userProgress.xp += 20;
+        saveProgress();
+        renderLessons();
+        showToast('เยี่ยมมาก! บันทึกว่าเรียนจบแล้ว ได้รับ +20 XP');
+      }
+      closeLessonModal();
+    }
+
+    /* =========================================================================
+       6. แท็บ 2: เส้นเวลาประวัติศาสตร์ (Interactive Timeline)
+       ========================================================================= */
+    function toggleEraMode(mode) {
+      appState.eraMode = mode;
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const items = TIMELINE_DATA[appState.level];
+      const nodesContainer = document.getElementById('timeline-nodes');
+      const detailCard = document.getElementById('timeline-detail-card');
+
+      // อัปเดตปุ่ม พ.ศ. / ค.ศ.
+      const btnBE = document.getElementById('btn-era-be');
+      const btnAD = document.getElementById('btn-era-ad');
+      if (appState.eraMode === 'BE') {
+        btnBE.className = 'px-3 py-1.5 rounded-lg text-xs font-heading font-semibold bg-navy-800 text-white shadow-sm';
+        btnAD.className = 'px-3 py-1.5 rounded-lg text-xs font-heading font-medium text-slate-600 hover:bg-cream-200';
+      } else {
+        btnAD.className = 'px-3 py-1.5 rounded-lg text-xs font-heading font-semibold bg-navy-800 text-white shadow-sm';
+        btnBE.className = 'px-3 py-1.5 rounded-lg text-xs font-heading font-medium text-slate-600 hover:bg-cream-200';
+      }
+
+      // สร้างปุ่มเลือกยุคสมัย
+      nodesContainer.innerHTML = '';
+      items.forEach((item, idx) => {
+        const isSelected = idx === appState.selectedTimelineIndex;
+        const yearText = appState.eraMode === 'BE' ? item.yearBE : item.yearAD;
+
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          appState.selectedTimelineIndex = idx;
+          renderTimeline();
+        };
+        btn.className = isSelected
+          ? 'flex-1 min-w-[140px] p-3.5 rounded-2xl bg-navy-900 text-cream-50 border-2 border-gold-500 shadow-lg text-left transition-all transform -translate-y-1'
+          : 'flex-1 min-w-[140px] p-3.5 rounded-2xl bg-white text-navy-900 border border-cream-300 hover:border-gold-500 hover:bg-cream-50 shadow-sm text-left transition-all';
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xl">${item.icon}</span>
+            <span class="font-heading font-bold text-sm leading-tight">${item.eraName}</span>
+          </div>
+          <p class="text-xs ${isSelected ? 'text-gold-400' : 'text-slate-500'} font-heading">${yearText}</p>
+        `;
+        nodesContainer.appendChild(btn);
+      });
+
+      // แสดงรายละเอียดของยุคที่เลือก
+      const active = items[appState.selectedTimelineIndex] || items[0];
+      const activeYear = appState.eraMode === 'BE' ? active.yearBE : active.yearAD;
+
+      detailCard.innerHTML = `
+        <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-cream-50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-gold-500">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-3xl shrink-0">
+              ${active.icon}
+            </div>
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full text-xs font-heading font-semibold bg-gold-500 text-navy-900 mb-1.5">
+                ${activeYear}
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-bold">${active.eraName}</h3>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-cream-200/80 font-heading">
+            ช่วงที่ ${appState.selectedTimelineIndex + 1} จาก ${items.length}
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6 animate-fade-in">
+          <div class="bg-cream-100 rounded-xl p-4 border border-cream-300">
+            <h4 class="font-heading font-bold text-navy-900 text-sm mb-1 flex items-center gap-2">
+              <span>👤</span> บุคคลสำคัญในยุคสมัย
+            </h4>
+            <p class="text-slate-700 text-sm sm:text-base">${active.keyFigures}</p>
+          </div>
+
+          <div>
+            <h4 class="font-heading font-bold text-navy-900 text-base mb-3 flex items-center gap-2">
+              <span>⭐</span> เหตุการณ์เด่นและพัฒนาการสำคัญ
+            </h4>
+            <ul class="space-y-2.5">
+              ${active.highlights.map(h => `
+                <li class="flex items-start gap-2.5 text-slate-700 text-sm sm:text-base">
+                  <span class="w-5 h-5 rounded-full bg-brick-500/15 text-brick-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-navy-800/5 rounded-xl p-5 border-l-4 border-brick-500">
+            <h4 class="font-heading font-bold text-navy-900 text-sm mb-1">ความสำคัญทางประวัติศาสตร์</h4>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${active.significance}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. แท็บ 3: บัตรคำทบทวน 3 มิติ (Interactive 3D Flashcards)
+       ========================================================================= */
+    function initFlashcardsForLevel() {
+      appState.flashcardsOrder = [...FLASHCARDS_DATA[appState.level]];
+      appState.flashcardIndex = 0;
+      appState.isCardFlipped = false;
+    }
+
+    function renderFlashcard() {
+      if (appState.flashcardsOrder.length === 0) initFlashcardsForLevel();
+      const card = appState.flashcardsOrder[appState.flashcardIndex];
+      const total = appState.flashcardsOrder.length;
+      const isMastered = userProgress.masteredFlashcards.includes(card.id);
+
+      // อัปเดตตัวนับและเนื้อหาการ์ด
+      document.getElementById('flashcard-counter').textContent = `ใบที่ ${appState.flashcardIndex + 1} / ${total}`;
+      document.getElementById('fc-category').textContent = card.category;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').textContent = card.back;
+
+      // อัปเดตสถานะพลิกการ์ด
+      const inner = document.getElementById('flashcard-inner');
+      if (appState.isCardFlipped) {
+        inner.classList.add('is-flipped');
+      } else {
+        inner.classList.remove('is-flipped');
+      }
+
+      // อัปเดตป้ายและปุ่ม "จำได้แล้ว"
+      const badge = document.getElementById('fc-mastered-badge');
+      const btnMaster = document.getElementById('btn-mark-mastered');
+      if (isMastered) {
+        badge.classList.remove('hidden');
+        btnMaster.className = 'flex-1 sm:flex-none px-6 py-3 rounded-xl font-heading font-semibold shadow-sm transition-all flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white';
+        btnMaster.innerHTML = '<span>✓</span><span>จำได้แล้ว (คลิกเพื่อยกเลิก)</span>';
+      } else {
+        badge.classList.add('hidden');
+        btnMaster.className = 'flex-1 sm:flex-none px-6 py-3 rounded-xl font-heading font-semibold shadow-sm transition-all flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900';
+        btnMaster.innerHTML = '<span>✓</span><span>ทำเครื่องหมายว่าจำได้แล้ว (+5 XP)</span>';
+      }
+    }
+
+    function flipFlashcard() {
+      appState.isCardFlipped = !appState.isCardFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      appState.isCardFlipped = false;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % appState.flashcardsOrder.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      appState.isCardFlipped = false;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + appState.flashcardsOrder.length) % appState.flashcardsOrder.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      // Fisher-Yates Shuffle
+      const arr = [...appState.flashcardsOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      appState.flashcardsOrder = arr;
+      appState.flashcardIndex = 0;
+      appState.isCardFlipped = false;
+      renderFlashcard();
+      showToast('สลับลำดับบัตรคำเรียบร้อยแล้ว!');
+    }
+
+    function toggleMasteredFlashcard() {
+      const card = appState.flashcardsOrder[appState.flashcardIndex];
+      const idx = userProgress.masteredFlashcards.indexOf(card.id);
+
+      if (idx === -1) {
+        userProgress.masteredFlashcards.push(card.id);
+        userProgress.xp += 5;
+        showToast('บันทึกว่าจำได้แล้ว! รับ +5 XP');
+      } else {
+        userProgress.masteredFlashcards.splice(idx, 1);
+        userProgress.xp = Math.max(0, userProgress.xp - 5);
+        showToast('ยกเลิกเครื่องหมายจำได้แล้ว', 'info');
+      }
+      saveProgress();
+      renderFlashcard();
+    }
+
+    /* =========================================================================
+       8. แท็บ 4: แบบทดสอบวัดความรู้ (Interactive Quiz)
+       ========================================================================= */
+    function resetQuizState() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswered = false;
+      appState.quizFinished = false;
+    }
+
+    function renderQuiz() {
+      const questions = QUIZ_DATA[appState.level];
+      const container = document.getElementById('quiz-container');
+      const highScore = userProgress.highScores[appState.level] || 0;
+      document.getElementById('quiz-highscore-display').textContent = `${highScore} / ${questions.length}`;
+
+      // หน้าสรุปผลคะแนนเมื่อทำครบทุกข้อ
+      if (appState.quizFinished) {
+        const score = appState.quizScore;
+        const total = questions.length;
+        const percent = Math.round((score / total) * 100);
+
+        // กำหนดยศและเหรียญตราตามคะแนน
+        let badgeIcon = '🌱';
+        let badgeTitle = 'นักเรียนรู้หน้าใหม่';
+        let badgeDesc = 'เริ่มต้นได้ดีมาก! ลองทบทวนบทเรียนและบัตรคำแล้วกลับมาท้าทายใหม่อีกครั้งนะ';
+
+        if (percent >= 85) {
+          badgeIcon = '👑';
+          badgeTitle = 'นักปราชญ์ประวัติศาสตร์';
+          badgeDesc = 'สุดยอดมาก! คุณมีความเข้าใจเนื้อหาประวัติศาสตร์และสังคมศึกษาอย่างยอดเยี่ยม';
+        } else if (percent >= 60) {
+          badgeIcon = '🏅';
+          badgeTitle = 'นักสำรวจกาลเวลา';
+          badgeDesc = 'ทำได้ดีมาก! อีกนิดเดียวก็จะคว้าตำแหน่งนักปราชญ์แล้ว';
+        }
+
+        container.innerHTML = `
+          <div class="text-center py-4 animate-fade-in">
+            <div class="w-24 h-24 mx-auto rounded-full bg-gold-500/15 border-4 border-gold-500 flex items-center justify-center text-5xl mb-4 shadow-md">
+              ${badgeIcon}
+            </div>
+            <span class="inline-block px-4 py-1 rounded-full text-xs font-heading font-semibold bg-navy-800 text-gold-400 mb-2">
+              เหรียญตราที่ได้รับ: ${badgeTitle}
+            </span>
+            <h3 class="text-3xl font-bold text-navy-900 mt-1">ได้คะแนน ${score} / ${total} (${percent}%)</h3>
+            <p class="text-slate-600 mt-2 max-w-md mx-auto">${badgeDesc}</p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-heading font-semibold shadow-md transition-all">
+                🔄 ทำแบบทดสอบใหม่อีกครั้ง
+              </button>
+              <button onclick="switchTab('lessons')" class="px-6 py-3 rounded-xl bg-cream-200 hover:bg-cream-300 text-navy-900 font-heading font-semibold transition-all">
+                📚 กลับไปทบทวนบทเรียน
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // หน้าแสดงคำถามปัจจุบัน
+      const q = questions[appState.quizIndex];
+      const progressPct = Math.round(((appState.quizIndex) / questions.length) * 100);
+
+      container.innerHTML = `
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-heading text-slate-500 mb-2">
+            <span>ข้อที่ ${appState.quizIndex + 1} จาก ${questions.length}</span>
+            <span>คะแนนปัจจุบัน: <strong class="text-navy-900">${appState.quizScore}</strong></span>
+          </div>
+          <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
+            <div class="h-full bg-gold-500 rounded-full transition-all duration-300" style="width: ${progressPct}%;"></div>
+          </div>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold text-navy-900 leading-relaxed mb-6">${q.question}</h3>
+
+        <div id="quiz-options" class="space-y-3">
+          ${q.options.map((opt, idx) => `
+            <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}" class="w-full text-left p-4 rounded-xl border-2 border-cream-300 bg-cream-50 hover:border-navy-800 hover:bg-white transition-all flex items-center gap-3 font-body text-base">
+              <span class="w-7 h-7 rounded-lg bg-white border border-cream-300 flex items-center justify-center font-heading font-bold text-sm text-navy-800 shrink-0">
+                ${['ก', 'ข', 'ค', 'ง'][idx]}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- กล่องเฉลย (ซ่อนไว้จนกว่าจะเลือกคำตอบ) -->
+        <div id="quiz-feedback" class="hidden mt-6 p-5 rounded-xl border animate-fade-in"></div>
+
+        <!-- ปุ่มไปข้อถัดไป -->
+        <div id="quiz-next-wrap" class="hidden mt-6 flex justify-end">
+          <button onclick="nextQuizQuestion()" class="px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-heading font-semibold shadow-md transition-all">
+            ${appState.quizIndex + 1 === questions.length ? 'ดูสรุปผลคะแนน 🏆' : 'ข้อถัดไป →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(selectedIndex) {
+      if (appState.quizAnswered) return;
+      appState.quizAnswered = true;
+
+      const questions = QUIZ_DATA[appState.level];
+      const q = questions[appState.quizIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      if (isCorrect) {
+        appState.quizScore += 1;
+        userProgress.xp += 10;
+        saveProgress();
+      }
+
+      // ปรับสีตัวเลือกทั้งหมด
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 flex items-center gap-3 font-body text-base font-semibold';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-brick-500 bg-brick-500/10 text-brick-600 flex items-center gap-3 font-body text-base';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-xl border border-cream-200 bg-cream-50/50 text-slate-400 flex items-center gap-3 font-body text-base';
+        }
+      });
+
+      // แสดงคำอธิบายเฉลย
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+      if (isCorrect) {
+        feedback.className = 'mt-6 p-5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 animate-fade-in';
+        feedback.innerHTML = `
+          <p class="font-heading font-bold mb-1">✅ ถูกต้อง! (+10 XP)</p>
+          <p class="text-sm sm:text-base">${q.explanation}</p>
+        `;
+      } else {
+        feedback.className = 'mt-6 p-5 rounded-xl border border-brick-500/40 bg-brick-500/10 text-navy-900 animate-fade-in';
+        feedback.innerHTML = `
+          <p class="font-heading font-bold text-brick-600 mb-1">❌ ยังไม่ถูกต้อง</p>
+          <p class="text-sm sm:text-base">${q.explanation}</p>
+        `;
+      }
+
+      document.getElementById('quiz-next-wrap').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      const questions = QUIZ_DATA[appState.level];
+      if (appState.quizIndex + 1 < questions.length) {
+        appState.quizIndex += 1;
+        appState.quizAnswered = false;
+      } else {
+        appState.quizFinished = true;
+        // บันทึกคะแนนสูงสุดหากทำได้มากกว่าเดิม
+        if (appState.quizScore > (userProgress.highScores[appState.level] || 0)) {
+          userProgress.highScores[appState.level] = appState.quizScore;
+          saveProgress();
+          showToast('ทำลายสถิติคะแนนสูงสุดใหม่แล้ว! 🏆');
+        }
+      }
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      resetQuizState();
+      renderQuiz();
+    }
+
+    /* =========================================================================
+       9. ระบบรีเซ็ตความก้าวหน้า (Reset Modal)
+       ========================================================================= */
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      userProgress = getDefaultProgress();
+      saveProgress();
+      resetQuizState();
+      closeResetModal();
+
+      renderLessons();
+      renderFlashcard();
+      renderQuiz();
+      showToast('รีเซ็ตความก้าวหน้าทั้งหมดเรียบร้อยแล้ว', 'info');
+    }
+
+    /* =========================================================================
+       10. เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      switchLevel('primary');
+      switchTab('lessons');
+    });
+  </script>
+</body>
+</html>
